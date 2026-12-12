@@ -6,7 +6,7 @@ export default [
       en: "A personal portfolio built with CSS/JS/HTML.",
       es: "Un sitio web de portafolio construido con CSS/JS/HTML."
     },
-    link: ""
+    link: "https://github.com/PepinhoWolf/Portfolio"
   },
   {
     show: true,

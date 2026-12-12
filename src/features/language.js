@@ -1,17 +1,11 @@
-import en from "../data/translations/en.js";
-import es from "../data/translations/es.js";
+import translations from "../data/language.js"
 
-const translations = { en, es };
 let rolesIntervalId;
 
 // Custom translation tools, no dependencies here!
 function t(key, selectedLanguage = "en") {
-  // If the key contains a dot, split and reduce
-  if (key.includes('.')) {
-    return key.split('.').reduce((obj, k) => obj?.[k], translations[selectedLanguage]);
-  }
-  // Otherwise, just return the top-level value
-  return translations[selectedLanguage][key];
+  const value = key.split('.').reduce((obj, part) => obj?.[part], translations);
+  return value?.[selectedLanguage];
 }
 
 
@@ -36,8 +30,8 @@ export function setRolesLoop(selectedLanguage = "en") {
 
   clearInterval(rolesIntervalId);
 
-  const rolesValues = translations[selectedLanguage].rolesValues;
-  const EERoleValues = translations[selectedLanguage].EERoleValues;
+  const rolesValues = translations.rolesValues[selectedLanguage];
+  const EERoleValues = translations.EERoleValues[selectedLanguage];
 
   let selectedRole = rolesValues[0];
   rolesEl.textContent = selectedRole;
