@@ -1,7 +1,8 @@
-import en from "./translations/en.js";
-import es from "./translations/es.js";
+import en from "../data/translations/en.js";
+import es from "../data/translations/es.js";
 
 const translations = { en, es };
+let rolesIntervalId;
 
 // Custom translation tools, no dependencies here!
 function t(key, selectedLanguage = "en") {
@@ -33,8 +34,10 @@ export function setRolesLoop(selectedLanguage = "en") {
   const rolesEl = document.querySelector(".js-greeting-role");
   if (!rolesEl) return;
 
-  let rolesValues = translations[selectedLanguage].rolesValues;
-  let EERoleValues = translations[selectedLanguage].EERoleValues;
+  clearInterval(rolesIntervalId);
+
+  const rolesValues = translations[selectedLanguage].rolesValues;
+  const EERoleValues = translations[selectedLanguage].EERoleValues;
 
   let selectedRole = rolesValues[0];
   rolesEl.textContent = selectedRole;
@@ -44,7 +47,7 @@ export function setRolesLoop(selectedLanguage = "en") {
   let roleLoopCounter = 0;
   let allowedRoleEE = false;
 
-  setInterval(() => {
+  rolesIntervalId = setInterval(() => {
     if (roleLoopCounter > 5) allowedRoleEE = true;
 
     const randomNum = Math.random();

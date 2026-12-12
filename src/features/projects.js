@@ -1,6 +1,6 @@
-import projects from "./projectsData.js";
+import projects from "../data/projects.js";
 
-export default function setAllProjects(selectedLanguage = "en") {
+export default function renderProjects(selectedLanguage = "en") {
   const projectContainer = document.querySelector(".js-projects-container");
   projectContainer.innerHTML = projects
     .filter(project => project.show)
