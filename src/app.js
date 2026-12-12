@@ -5,6 +5,10 @@ import { devInfo } from "./data/dev-info.js";
 let selectedLanguage = "en";
 const languageSelect = document.querySelector(".js-language-select");
 const copyButton = document.querySelector(".js-copy-button");
+const themeToggle = document.querySelector(".js-theme-toggle");
+const savedTheme = localStorage.getItem("theme");
+let currentTheme = savedTheme === "light" ? "light" : "dark";
+document.documentElement.dataset.theme = currentTheme;
 
 async function insertSVGIcon(containerClassName, iconName, link = "") {
   const containerEl = document.querySelector(`.${containerClassName}`);
@@ -44,6 +48,14 @@ function getFullEmail() {
 function initializeApp() {
   setTextTranslations();
   setRolesLoop();
+
+  themeToggle.setAttribute("aria-pressed", String(currentTheme === "light"));
+  themeToggle.addEventListener("click", () => {
+    currentTheme = currentTheme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = currentTheme;
+    themeToggle.setAttribute("aria-pressed", String(currentTheme === "light"));
+    localStorage.setItem("theme", currentTheme);
+  });
 
   languageSelect.addEventListener("change", () => {
     selectedLanguage = languageSelect.value;
