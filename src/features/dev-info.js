@@ -70,7 +70,7 @@ export function setSkills(language = "en") {
 export function insertAllSocialIcons() {
   return Promise.all(
     devInfo.socialLinks.map(({ icon, url, name }) =>
-      insertSVGIcon("js-social-links", icon, name, url),
+      insertSVGIcon("js-social-links", icon, name, url, true),
     ),
   );
 }
@@ -78,7 +78,7 @@ export function insertAllSocialIcons() {
 export function insertAllTechIcons() {
   return Promise.all(
     devInfo.techStack.map(({ icon, url, name }) =>
-      insertSVGIcon("js-tech-links", icon, name, url),
+      insertSVGIcon("js-tech-links", icon, name, url, false),
     ),
   );
 }
