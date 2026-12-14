@@ -1,67 +1,75 @@
 export default {
-  rolesValues: {
-    en: ["software developer", "web developer"],
-    es: ["desarrollador de software", "desarrollador web"]
-  },
-  EERoleValues: {
-    en: ["certified gamer", "team cat member", "dark mode purist"],
-    es: ["gamer certificado", "fan de gatitos", "purista del modo oscuro"],
-  },
   nav: {
     top: { en: "TOP", es: "INICIO" },
     projects: { en: "PROJECTS", es: "PROYECTOS" },
-    contact: { en: "CONTACT", es: "CONTACTO" }
+    contact: { en: "CONTACT", es: "CONTACTO" },
   },
   themeToggle: {
     en: "Toggle Theme",
-    es: "Cambiar tema"
+    es: "Cambiar tema",
   },
   greeting: {
     text: {
-      en: "Hi, I am <strong>Leandro Tronnes</strong>.",
-      es: "Hola, soy <strong>Leandro Tronnes</strong>."
+      en: 'Hi, I am <strong><span class="js-dev-name"></span></strong>.',
+      es: 'Hola, soy <strong><span class="js-dev-name"></span></strong>.',
     },
     subtext: {
-      en: "And I am a <span class=\"js-greeting-role\"></span>",
-      es: "Y soy <span class=\"js-greeting-role\"></span>"
-    }
+      en: 'And I am a <span class="js-greeting-role"></span>',
+      es: 'Y soy <span class="js-greeting-role"></span>',
+    },
   },
   about: {
     title: {
       en: "ABOUT ME",
-      es: "SOBRE MÍ"
-    }
+      es: "SOBRE MÍ",
+    },
   },
   skills: {
     title: {
       en: "SKILLS",
-      es: "HABILIDADES"
-    }
+      es: "HABILIDADES",
+    },
+  },
+  languages: {
+    title: {
+      en: "LANGUAGES",
+      es: "IDIOMAS",
+    },
+  },
+  techStack: {
+    title: {
+      en: "TECH STACK",
+      es: "TECNOLOGÍAS",
+    },
   },
   projects: {
     title: {
       en: "PROJECTS",
-      es: "PROYECTOS"
-    }
+      es: "PROYECTOS",
+    },
+    viewProject: {
+      en: "View Project",
+      es: "Ver Proyecto",
+    },
   },
   workSocials: {
     title: {
       en: "WORK SOCIALS",
-      es: "REDES PROFESIONALES"
-    }
+      es: "REDES PROFESIONALES",
+    },
   },
   contact: {
     title: {
       en: "CONTACT",
-      es: "CONTACTO"
+      es: "CONTACTO",
     },
     button: {
       en: "Copy to clipboard",
-      es: "Copiar al portapapeles"
-    }
+      es: "Copiar al portapapeles",
+    },
   },
   footerInfo: {
     en: "Powered by HTML, CSS, and JavaScript",
-    es: "Desarrollado con HTML, CSS y JavaScript"
-  }
-}
+    es: "Desarrollado con HTML, CSS y JavaScript",
+  },
+};
