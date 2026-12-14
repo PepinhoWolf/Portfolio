@@ -245,7 +245,7 @@ button:hover {
   margin-top: 10px;
   min-height: 58px;
 }
-.js-social-links {
+.social-links {
   display: flex;
   align-items: center;
   justify-content: space-around;
@@ -253,7 +253,7 @@ button:hover {
   margin: 10px 0;
   gap: 10px;
 }
-.js-social-links a {
+.social-links a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -262,7 +262,7 @@ button:hover {
   color: var(--color-secondary);
   transition: color 0.3s ease;
 }
-.js-social-links a:hover {
+.social-links a:hover {
   color: var(--color-accent);
 }
 
