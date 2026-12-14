@@ -1,4 +1,5 @@
 import { devInfo } from "../data/dev-info.js";
+import { insertSVGIcon } from "../utils.js";
 
 let rolesIntervalId;
 
