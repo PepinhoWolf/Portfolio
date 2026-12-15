@@ -7,6 +7,7 @@
   --color-bg-gradient: var(--color-primary);
   --color-text: #ffffff;
   --color-surface: rgba(28, 28, 28, 0.95);
+  --email-image-filter: none;
   color-scheme: dark;
 
   /* RESPONSIVE FONTS */
@@ -27,6 +28,7 @@
   --color-bg-gradient: #e8ddf2;
   --color-text: #201a24;
   --color-surface: rgba(255, 255, 255, 0.95);
+  --email-image-filter: brightness(0);
   color-scheme: light;
 }
 
@@ -295,6 +297,10 @@ button:hover {
   align-items: center;
   justify-content: center;
   gap: 10px;
+}
+
+.contact-mail > img {
+  filter: var(--email-image-filter);
 }
 
 .cv-actions {
