@@ -9,6 +9,7 @@
     />
     <title>Leandro Tronnes Portfolio</title>
     <link rel="stylesheet" href="styles/styles.css" />
+    <link rel="stylesheet" href="styles/cat.css" />
     <link rel="stylesheet" href="styles/project-card.css" />
   </head>
   <body>
@@ -19,13 +20,6 @@
         <li><a href="#projects" data-translate="nav.projects">PROJECTS</a></li>
         <li><a href="#contact" data-translate="nav.contact">CONTACT</a></li>
       </ul>
-      <button
-        class="js-theme-toggle"
-        data-translate="themeToggle"
-        aria-pressed="false"
-      >
-        Toggle Theme
-      </button>
       <label for="language-select" data-translate="languages.title"
         >Language</label
       >
@@ -33,6 +27,14 @@
         <option value="en">English</option>
         <option value="es">Español</option>
       </select>
+      <button
+        class="js-theme-toggle"
+        data-theme-toggle
+        data-translate="themeToggle"
+        aria-pressed="false"
+      >
+        Toggle Theme
+      </button>
     </nav>
 
     <!-- Header -->
@@ -134,16 +136,16 @@
                   />
                 </button>
               </div>
-              <div class="cv-actions">
-                <a
-                  class="cv-button"
-                  href="src/data/others/Leandro-Tronnes-CV.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-translate="contact.cv"
-                  >View CV</a
-                >
-              </div>
+            </div>
+            <div class="cv-actions">
+              <a
+                class="cv-button"
+                href="src/data/others/Leandro-Tronnes-CV.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-translate="contact.cv"
+                >View CV</a
+              >
             </div>
             <p
               class="js-copy-status copy-status"
@@ -155,9 +157,59 @@
       </section>
     </main>
     <footer>
+      <details class="cat-preferences">
+        <summary data-translate="catPreferences.title">Cat settings</summary>
+        <div class="cat-preferences-controls">
+          <label>
+            <input class="js-cat-prank-toggle" type="checkbox" checked />
+            <span data-translate="catPreferences.autoDark"
+              >Let the cat switch light back to dark</span
+            >
+          </label>
+          <label>
+            <input class="js-cat-sound-toggle" type="checkbox" checked />
+            <span data-translate="catPreferences.sound"
+              >Play the cat sound</span
+            >
+          </label>
+          <label class="cat-volume-control" for="cat-sound-volume">
+            <span data-translate="catPreferences.volume">Sound volume</span>
+            <input
+              id="cat-sound-volume"
+              class="js-cat-sound-volume"
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value="0.6"
+            />
+            <output class="js-cat-sound-volume-value" for="cat-sound-volume"
+              >60%</output
+            >
+          </label>
+        </div>
+      </details>
+      <p
+        class="js-cat-audio-status cat-audio-status"
+        role="status"
+        aria-live="polite"
+      ></p>
       <p>&copy; 2026 - 2027 Leandro Tronnes</p>
       <p data-translate="footerInfo">Powered by HTML, CSS, and JavaScript</p>
     </footer>
+
+    <img
+      class="cat-paw-decor"
+      src="images/cat-paw.webp"
+      alt=""
+      aria-hidden="true"
+    />
+    <audio
+      class="js-cat-click-sound"
+      src="sounds/yomecerlm3-meow-460686.mp3"
+      preload="auto"
+      aria-hidden="true"
+    ></audio>
 
     <script type="module" src="src/app.js"></script>
   </body>

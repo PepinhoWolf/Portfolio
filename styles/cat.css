@@ -1,0 +1,124 @@
+.cat-paw-decor {
+  position: fixed;
+  top: 4rem;
+  left: 0;
+  z-index: 101;
+  width: clamp(150px, 27vw, 330px);
+  max-height: 30vh;
+  object-fit: contain;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(var(--paw-start-x, 100vw));
+  pointer-events: none;
+  user-select: none;
+}
+
+.cat-paw-decor.is-flicking {
+  visibility: visible;
+  animation: cat-paw-flick 1.2s ease-in-out forwards;
+}
+
+@keyframes cat-paw-flick {
+  0% {
+    opacity: 0;
+    transform: translateX(var(--paw-start-x));
+  }
+  12% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 1;
+    transform: translateX(var(--paw-hit-x));
+  }
+  64% {
+    transform: translateX(calc(var(--paw-hit-x) - 8px)) translateY(4px);
+  }
+  70% {
+    transform: translateX(var(--paw-hit-x));
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(var(--paw-start-x));
+  }
+}
+
+.cat-preferences {
+  width: min(100%, 560px);
+  margin: 0 auto 12px;
+  text-align: left;
+}
+
+.cat-preferences summary {
+  width: fit-content;
+  margin: 0 auto;
+  color: var(--color-accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cat-preferences summary:focus-visible,
+.cat-preferences input:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.cat-preferences-controls {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: var(--color-surface);
+}
+
+.cat-preferences-controls > label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cat-preferences-controls input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+.cat-volume-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.cat-volume-control > span {
+  grid-column: 1 / -1;
+}
+
+.cat-volume-control input[type="range"] {
+  grid-column: 1;
+  width: 100%;
+  accent-color: var(--color-primary);
+}
+
+.cat-volume-control output {
+  grid-column: 2;
+  justify-self: end;
+}
+
+.cat-audio-status {
+  margin: 8px auto;
+  color: #ff9a9a;
+  font-weight: 700;
+}
+
+.cat-audio-status:empty {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .cat-paw-decor {
+    width: 190px;
+    max-height: 25vh;
+  }
+}

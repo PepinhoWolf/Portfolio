@@ -8,6 +8,22 @@ export default {
     en: "Toggle Theme",
     es: "Cambiar tema",
   },
+  catPreferences: {
+    title: { en: "Cat settings", es: "Ajustes del gato" },
+    autoDark: {
+      en: "Let the cat switch light back to dark",
+      es: "Permitir que el gato cambie el tema claro a oscuro",
+    },
+    sound: {
+      en: "Play the cat sound",
+      es: "Reproducir el sonido del gato",
+    },
+    volume: { en: "Sound volume", es: "Volumen del sonido" },
+    soundBlocked: {
+      en: "The browser blocked the sound. Interact with the page and try again.",
+      es: "El navegador bloqueó el sonido. Interactúa con la página e inténtalo de nuevo.",
+    },
+  },
   greeting: {
     text: {
       en: 'Hi, I am <strong><span class="js-dev-name"></span></strong>.',

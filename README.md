@@ -12,6 +12,7 @@ A responsive personal portfolio website showcasing my projects, technical skills
 - Responsive desktop and mobile layout
 - English and Spanish language support
 - Light and dark themes
+- Optional cat theme prank with sound, volume, and reduced-motion support
 - Bilingual project information
 - Project cards with images, titles, descriptions, and technology icons
 - Desktop horizontal project scrolling and mobile vertical scrolling
@@ -38,7 +39,9 @@ A responsive personal portfolio website showcasing my projects, technical skills
 |   |-- utils.js
 |   |-- data/
 |   `-- features/
+|       `-- cat.js
 `-- styles/
+    |-- cat.css
     |-- styles.css
     `-- project-card.css
 ```

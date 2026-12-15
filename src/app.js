@@ -9,12 +9,13 @@ import {
   insertAllSocialIcons,
   insertAllTechIcons,
 } from "./features/dev-info.js";
+import setupCatFeatures from "./features/cat.js";
 import language from "./data/language.js";
 
 // DOM elements
 const languageSelect = document.querySelector(".js-language-select");
 const copyButton = document.querySelector(".js-copy-button");
-const themeToggle = document.querySelector(".js-theme-toggle");
+const themeToggle = document.querySelector("[data-theme-toggle]");
 
 // App state
 let selectedLanguage = "en";
@@ -76,6 +77,7 @@ function setupEmailCopy() {
 
 function setupEventListeners() {
   setupThemeToggle();
+  setupCatFeatures();
   setupLanguageSelect();
   setupEmailCopy();
 }
