@@ -24,7 +24,7 @@ export default function renderProjects(selectedLanguage = "en") {
     .map((project) => {
       const title = project.title[selectedLanguage];
       const imagePath = project.imageFolder
-        ? `images/${project.imageFolder}/01.png`
+        ? `images/${project.imageFolder}/01.webp`
         : "";
       const media = imagePath
         ? `<img src="${imagePath}" alt="${title}" width="1280" height="720" loading="lazy" />`

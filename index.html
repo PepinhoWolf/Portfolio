@@ -3,6 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore Leandro Tronnes' software development portfolio, featuring projects in Python, SQL, PySide6, JavaScript, HTML, and CSS, plus his skills and contact details."
+    />
     <title>Leandro Tronnes Portfolio</title>
     <link rel="stylesheet" href="styles/styles.css" />
     <link rel="stylesheet" href="styles/project-card.css" />
@@ -22,9 +26,12 @@
       >
         Toggle Theme
       </button>
-      <select class="js-language-select">
-        <option value="en">EN</option>
-        <option value="es">ES</option>
+      <label for="language-select" data-translate="languages.title"
+        >Language</label
+      >
+      <select id="language-select" class="js-language-select">
+        <option value="en">English</option>
+        <option value="es">Español</option>
       </select>
     </nav>
 
@@ -52,12 +59,11 @@
         <div class="about-container container">
           <div class="dev-photo">
             <img
-              src="images/my-beautiful-mugshot.jpg"
+              src="images/my-beautiful-mugshot.webp"
               width="200"
               height="216"
               fetchpriority="high"
-              alt="Professional portrait"
-              aria-label="A breathtakingly radiant depiction of me, glowing with unmatched brilliance and charm, the kind of beauty that makes recruiters pause in awe."
+              alt="A breathtakingly radiant depiction of me, glowing with unmatched brilliance and charm, the kind of beauty that makes recruiters pause in awe."
               title="Yes, I know... It's stunning."
             />
           </div>

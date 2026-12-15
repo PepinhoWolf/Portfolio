@@ -32,8 +32,8 @@ export default {
   },
   languages: {
     title: {
-      en: "LANGUAGES",
-      es: "IDIOMAS",
+      en: "Languages: ",
+      es: "Idiomas: ",
     },
   },
   techStack: {
