@@ -9,6 +9,7 @@ import {
   insertAllSocialIcons,
   insertAllTechIcons,
 } from "./features/dev-info.js";
+import language from "./data/language.js";
 
 // DOM elements
 const languageSelect = document.querySelector(".js-language-select");
@@ -53,8 +54,23 @@ function setDevData(language = "en") {
 }
 
 function setupEmailCopy() {
-  copyButton.addEventListener("click", () => {
-    navigator.clipboard.writeText(getFullEmail());
+  const copyStatus = document.querySelector(".js-copy-status");
+
+  copyButton.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(getFullEmail());
+      copyStatus.textContent = language.contact.copySuccess[selectedLanguage];
+      copyStatus.dataset.status = "success";
+    } catch {
+      copyStatus.textContent = language.contact.copyError[selectedLanguage];
+      copyStatus.dataset.status = "error";
+    }
+
+    window.clearTimeout(copyStatus.timeoutId);
+    copyStatus.timeoutId = window.setTimeout(() => {
+      copyStatus.textContent = "";
+      copyStatus.dataset.status = "";
+    }, 3000);
   });
 }
 
