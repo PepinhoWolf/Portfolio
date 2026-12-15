@@ -5,8 +5,14 @@ export default {
     contact: { en: "CONTACT", es: "CONTACTO" },
   },
   themeToggle: {
-    en: "Toggle Theme",
-    es: "Cambiar tema",
+    light: {
+      en: "Switch to light theme",
+      es: "Cambiar al tema claro",
+    },
+    dark: {
+      en: "Switch to dark theme",
+      es: "Cambiar al tema oscuro",
+    },
   },
   catPreferences: {
     title: { en: "Cat settings", es: "Ajustes del gato" },
@@ -22,6 +28,22 @@ export default {
     soundBlocked: {
       en: "The browser blocked the sound. Interact with the page and try again.",
       es: "El navegador bloqueó el sonido. Interactúa con la página e inténtalo de nuevo.",
+    },
+    themeChange: {
+      en: [
+        "Turn that off!",
+        "I hate so much light!",
+        "I want to sleep!",
+        "Who turned on the sun?",
+        "My eyes! Too bright!",
+      ],
+      es: [
+        "Apagá eso!",
+        "Odio tanta luz!",
+        "Quiero dormir!",
+        "Quién prendió el sol?",
+        "Mis ojos! Demasiada luz!",
+      ],
     },
   },
   greeting: {

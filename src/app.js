@@ -10,12 +10,14 @@ import {
   insertAllTechIcons,
 } from "./features/dev-info.js";
 import setupCatFeatures from "./features/cat.js";
+import setupToast from "./features/toast.js";
 import language from "./data/language.js";
 
 // DOM elements
 const languageSelect = document.querySelector(".js-language-select");
 const copyButton = document.querySelector(".js-copy-button");
 const themeToggle = document.querySelector("[data-theme-toggle]");
+const themeToggleIcon = themeToggle.querySelector("img");
 
 // App state
 let selectedLanguage = "en";
@@ -27,14 +29,25 @@ let currentTheme = savedTheme === "light" ? "light" : "dark";
 document.documentElement.dataset.theme = currentTheme;
 
 // Event handlers
+function updateThemeToggle() {
+  const targetTheme = currentTheme === "dark" ? "light" : "dark";
+  const label = language.themeToggle[targetTheme][selectedLanguage];
+
+  themeToggleIcon.src = `images/${targetTheme === "light" ? "sun" : "moon"}.svg`;
+  themeToggle.setAttribute("aria-label", label);
+  themeToggle.title = label;
+}
+
 function setupThemeToggle() {
   themeToggle.setAttribute("aria-pressed", String(currentTheme === "light"));
+  updateThemeToggle();
 
   themeToggle.addEventListener("click", () => {
     currentTheme = currentTheme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = currentTheme;
     themeToggle.setAttribute("aria-pressed", String(currentTheme === "light"));
     localStorage.setItem("theme", currentTheme);
+    updateThemeToggle();
   });
 }
 
@@ -42,6 +55,7 @@ function setupLanguageSelect() {
   languageSelect.addEventListener("change", () => {
     selectedLanguage = languageSelect.value;
     setTextTranslations(selectedLanguage);
+    updateThemeToggle();
     setDevData(selectedLanguage);
   });
 }
@@ -54,39 +68,30 @@ function setDevData(language = "en") {
   renderProjects(language);
 }
 
-function setupEmailCopy() {
-  const copyStatus = document.querySelector(".js-copy-status");
-
+function setupEmailCopy(showToast) {
   copyButton.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(getFullEmail());
-      copyStatus.textContent = language.contact.copySuccess[selectedLanguage];
-      copyStatus.dataset.status = "success";
+      showToast(language.contact.copySuccess[selectedLanguage], "success");
     } catch {
-      copyStatus.textContent = language.contact.copyError[selectedLanguage];
-      copyStatus.dataset.status = "error";
+      showToast(language.contact.copyError[selectedLanguage], "error");
     }
-
-    window.clearTimeout(copyStatus.timeoutId);
-    copyStatus.timeoutId = window.setTimeout(() => {
-      copyStatus.textContent = "";
-      copyStatus.dataset.status = "";
-    }, 3000);
   });
 }
 
-function setupEventListeners() {
+function setupEventListeners(showToast) {
   setupThemeToggle();
-  setupCatFeatures();
+  setupCatFeatures(showToast);
   setupLanguageSelect();
-  setupEmailCopy();
+  setupEmailCopy(showToast);
 }
 
 // Initialization
 function initializeApp() {
+  const showToast = setupToast();
   setTextTranslations();
   setDevData(selectedLanguage);
-  setupEventListeners();
+  setupEventListeners(showToast);
   insertAllSocialIcons();
   insertAllTechIcons();
 }

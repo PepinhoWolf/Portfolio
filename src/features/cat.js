@@ -1,6 +1,6 @@
 import language from "../data/language.js";
 
-export default function setupCatFeatures() {
+export default function setupCatFeatures(showToast) {
   const languageSelect = document.querySelector(".js-language-select");
   const themeToggle = document.querySelector("[data-theme-toggle]");
   const catPaw = document.querySelector(".cat-paw-decor");
@@ -71,6 +71,13 @@ export default function setupCatFeatures() {
     catPaw.classList.remove("is-flicking");
   }
 
+  function showCatThemeToast() {
+    const phrases = language.catPreferences.themeChange[languageSelect.value];
+    const phrase = phrases[Math.floor(Math.random() * phrases.length)];
+
+    showToast(phrase);
+  }
+
   function clickThemeWithCat() {
     if (
       document.documentElement.dataset.theme !== "light" ||
@@ -83,6 +90,7 @@ export default function setupCatFeatures() {
     pawIsPressingTheme = true;
     themeToggle.click();
     pawIsPressingTheme = false;
+    showCatThemeToast();
   }
 
   function scheduleCatPawFlick() {
