@@ -67,6 +67,18 @@ export default {
       en: "Copy to clipboard",
       es: "Copiar al portapapeles",
     },
+    cv: {
+      en: "View CV",
+      es: "Ver CV",
+    },
+    copySuccess: {
+      en: "Copied!",
+      es: "Copiado!",
+    },
+    copyError: {
+      en: "Failed to copy!",
+      es: "Error al copiar!",
+    },
   },
   footerInfo: {
     en: "Powered by HTML, CSS, and JavaScript",
