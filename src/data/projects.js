@@ -18,7 +18,7 @@ export default [
       es: "Un sistema de gestión de spa construido con PYTHON/SQL/PYSIDE6. Esto es la versión ligera.",
     },
     link: "",
-    techStack: ["Python", "PySide", "SQL"],
+    techStack: ["PySide", "Python", "SQL"],
     imageFolder: "spa-management-system",
   },
   {

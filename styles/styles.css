@@ -405,17 +405,14 @@ footer {
     padding: 12px 8px;
   }
 
-  .container,
-  .about-container.container,
-  .projects-container.container,
-  .social-links.container,
-  #contact.container {
+  .container {
     padding: 12px 8px;
   }
 
   .title-label {
     max-width: calc(100% - 8px);
     padding-right: 14px;
+    margin-bottom: 8px;
   }
 
   .dev-photo img {
