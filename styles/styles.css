@@ -246,7 +246,6 @@ section {
 .dev-photo {
   flex: 0 0 auto;
 }
-
 .dev-photo img {
   width: clamp(10rem, 16vw, 12.5rem);
   max-width: 100%;
@@ -254,6 +253,7 @@ section {
   border-radius: var(--radius-round);
   margin: var(--space-sm) auto;
 }
+
 button {
   background-color: var(--color-primary);
   color: var(--color-text);
@@ -311,7 +311,7 @@ button:hover {
   justify-content: space-around;
   min-height: var(--touch-target-size);
   margin-block: var(--layout-gap);
-  gap: var(--layout-gap);
+  gap: var(--space-container);
 }
 .social-links a {
   display: inline-flex;
@@ -324,6 +324,13 @@ button:hover {
 }
 .social-links a:hover {
   color: var(--color-accent);
+}
+
+.contact-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
 }
 
 .contact-mail {
@@ -340,6 +347,7 @@ button:hover {
 .cv-button {
   display: inline-flex;
   min-height: var(--touch-target-size);
+  max-width: 40%;
   align-items: center;
   justify-content: center;
   padding: var(--space-sm) var(--space-lg);
@@ -484,13 +492,9 @@ footer {
     display: flex;
     align-items: center;
   }
-
   .contact-content {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-container);
+    flex-direction: row;
+    justify-content: space-around;
   }
 
   .social-links {
@@ -516,5 +520,8 @@ footer {
   }
   .about-container img {
     display: block;
+  }
+  .contact-content {
+    flex-direction: column;
   }
 }
