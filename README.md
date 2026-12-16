@@ -1,4 +1,4 @@
-# Leandro Tronnes Portfolio
+# Portfolio
 
 A responsive personal portfolio website showcasing my projects, technical skills, and contact information.
 
@@ -33,17 +33,22 @@ A responsive personal portfolio website showcasing my projects, technical skills
 |-- index.html
 |-- README.md
 |-- images/
-|-- resources/
+|-- sounds/
 |-- src/
 |   |-- app.js
 |   |-- utils.js
 |   |-- data/
 |   `-- features/
-|       `-- cat.js
+|       |-- cat.js
+|       |-- dev-info.js
+|       |-- language.js
+|       |-- projects.js
+|       `-- toast.js
 `-- styles/
     |-- cat.css
+    |-- project-card.css
     |-- styles.css
-    `-- project-card.css
+    `-- toast.css
 ```
 
 ## CV

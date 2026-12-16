@@ -16,6 +16,7 @@ import language from "./data/language.js";
 // DOM elements
 const languageSelect = document.querySelector(".js-language-select");
 const copyButton = document.querySelector(".js-copy-button");
+const navigation = document.querySelector("nav");
 const themeToggle = document.querySelector("[data-theme-toggle]");
 const themeToggleIcon = themeToggle.querySelector("img");
 
@@ -60,6 +61,19 @@ function setupLanguageSelect() {
   });
 }
 
+function setupSectionNavigation() {
+  const updateNavigationOffset = () => {
+    const navigationHeight = navigation.getBoundingClientRect().height;
+    document.documentElement.style.setProperty(
+      "--nav-height",
+      `${navigationHeight}px`,
+    );
+  };
+
+  updateNavigationOffset();
+  new ResizeObserver(updateNavigationOffset).observe(navigation);
+}
+
 function setDevData(language = "en") {
   setDevName();
   setRolesLoop(language);
@@ -84,6 +98,7 @@ function setupEventListeners(showToast) {
   setupCatFeatures(showToast);
   setupLanguageSelect();
   setupEmailCopy(showToast);
+  setupSectionNavigation();
 }
 
 // Initialization

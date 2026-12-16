@@ -64,6 +64,17 @@
   color-scheme: light;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height, 0px) + var(--space-sm));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 /* RESET & BASE */
 * {
   box-sizing: border-box;
@@ -221,7 +232,7 @@ section {
 /* COMPONENTS */
 .title-label {
   max-width: fit-content;
-  margin: 0;
+  margin: var(--space-sm);
   padding: var(--space-2xs) var(--space-container) var(--space-2xs)
     var(--space-sm);
   clip-path: polygon(0 0, 100% 0, 90% 100%, 0% 100%);
