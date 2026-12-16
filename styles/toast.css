@@ -5,21 +5,21 @@
   z-index: 1000;
   max-width: calc(100vw - 2rem);
   margin: 0;
-  padding: 10px 16px;
+  padding: var(--space-sm) var(--space-container);
   border: 1px solid var(--color-secondary);
-  border-radius: 8px;
+  border-radius: var(--radius-medium);
   background: var(--color-bg);
   text-align: center;
   font-weight: 700;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(8px);
+  transform: translateY(var(--space-sm));
   pointer-events: none;
   transition:
-    opacity 0.2s ease,
-    transform 0.2s ease,
-    visibility 0s linear 0.2s;
+    opacity var(--transition-fast),
+    transform var(--transition-fast),
+    visibility 0s linear var(--duration-fast);
 }
 
 .toast.is-visible {
@@ -35,6 +35,6 @@
 }
 
 .toast[data-type="error"] {
-  border-color: #ff9a9a;
-  color: #ff9a9a;
+  border-color: var(--color-error);
+  color: var(--color-error);
 }
